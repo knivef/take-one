@@ -1,0 +1,16 @@
+{
+  "name": "short-form-scripts",
+  "owner": {
+    "name": "knivef"
+  },
+  "metadata": {
+    "description": "Marketplace for the short-form-scripts plugin."
+  },
+  "plugins": [
+    {
+      "name": "short-form-scripts",
+      "source": "./",
+      "description": "Build-in-public short-form video scripts for any brand: setup interview, then scripts with hooks, a two-column script, camera notes and captions."
+    }
+  ]
+}
