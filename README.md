@@ -120,3 +120,7 @@ claude plugin install take-one@take-one
 ```
 
 Then start a new session and say "set up my video scripts".
+
+## License
+
+MIT. See [LICENSE](LICENSE).
