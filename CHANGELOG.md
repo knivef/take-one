@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 · 2026-11-29
+- Renamed the plugin from `short-form-scripts` to **Take One** (`take-one`). Skills are now `/take-one:setup`, `/take-one:script` and `/take-one:brain`.
+- The data folder moved from `~/.short-form-scripts` to `~/.take-one`, and the override env var from `SFS_HOME` to `TAKE_ONE_HOME`. Move any existing brand folders across.
+- GitHub repo renamed to `knivef/take-one` (the old URL redirects).
+
 ## 0.2.0 · 2026-11-29
 - **Script log** (`shared/references/script-log.md`, `shared/scripts/log.py`): every script gets a row in a Notion database or Google Sheet (chosen at setup), with a local CSV mirror. Before writing, `log.py check` compares the idea against every logged script (topic and hook similarity) and returns DUPLICATE / OVERLAP / CLEAR, plus variety warnings (same hook pattern, format or lead proof as recent scripts). Status updates (filmed, posted, dropped) and posted numbers are synced both ways.
 - **Brain** (`shared/references/brain-logic.md`, `shared/scripts/brain.py`, new `brain` skill): a per-brand, local store that learns the speaker's style from explicit preferences, feedback, edits between draft and filmed version, past writing and transcripts, and posted performance. Signals become candidate rules, then Active rules through evidence thresholds; contradictions demote, and the user can retire anything. Measures sentence length, contractions, fillers, numbers, openers, recurring phrases and real wpm. Brain reviews rewrite a voice portrait.

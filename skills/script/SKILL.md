@@ -9,8 +9,8 @@ You write scripts that a person can film today: what they say, what's on screen,
 
 ## Where things live
 
-- `SFS_HOME` = `~/.short-form-scripts` (override with the `SFS_HOME` env var). Default brand: `$SFS_HOME/config.json`.
-- Brand files, in `$SFS_HOME/brands/<slug>/` (call it `$B`):
+- `TAKE_ONE_HOME` = `~/.take-one` (override with the `TAKE_ONE_HOME` env var). Default brand: `$TAKE_ONE_HOME/config.json`.
+- Brand files, in `$TAKE_ONE_HOME/brands/<slug>/` (call it `$B`):
   - `profile.md`
   - `drafts/`
   - `log.csv` (local mirror of the script log)
@@ -27,7 +27,7 @@ You write scripts that a person can film today: what they say, what's on screen,
 ## Step 0: Pick the brand
 
 ```bash
-H="${SFS_HOME:-$HOME/.short-form-scripts}"; ls "$H/brands" 2>/dev/null; cat "$H/config.json" 2>/dev/null
+H="${TAKE_ONE_HOME:-$HOME/.take-one}"; ls "$H/brands" 2>/dev/null; cat "$H/config.json" 2>/dev/null
 ```
 
 - **No brands yet:** tell the user a one-time setup comes first (about 10 minutes) and run the `setup` skill. Then come back to their request.

@@ -1,14 +1,14 @@
-# Short-form scripts
+# Take One
 
-A Claude Code plugin for writing short-form video scripts (Instagram Reels, TikTok, YouTube Shorts) in a build-in-public, talking-head style, for any brand.
+**Film it today, first take.** A Claude Code plugin for writing short-form video scripts (Instagram Reels, TikTok, YouTube Shorts) in a build-in-public, talking-head style, for any brand.
 
 The style comes from a study of 58 reels by a build-in-public indie founder: every reel was transcribed, cut-detected, contact-sheeted and checked against its likes and comments. The plugin keeps the craft (hooks, structures, pacing, receipts, visual system, captions) and leaves out the creator's identity.
 
 | Skill | What it does |
 |---|---|
-| `/short-form-scripts:setup` | One-time interview per brand: brand, speaker, proof points and story, filming styles, how closely to follow the reference style (six weights), where drafts go and where the script log lives. Saves a brand profile, creates the log and seeds the brain. Re-run it to update any part. |
-| `/short-form-scripts:script` | Checks the idea against the script log, then writes it from the profile and the brain: three hook options, a two-column script (spoken words / visuals and on-screen text) with timings, camera notes, edit notes, caption and CTA. Checks the script, saves it locally and to Notion or Google Docs, logs it, and learns from your feedback. Also does ideas, weekly batches, series episodes, comment replies, rewrites and status updates. |
-| `/short-form-scripts:brain` | Learns how you actually talk: from your past scripts and captions, transcripts of videos you filmed, what you change before filming, your feedback, and what performs. Reviews what it has learned and forgets on request. |
+| `/take-one:setup` | One-time interview per brand: brand, speaker, proof points and story, filming styles, how closely to follow the reference style (six weights), where drafts go and where the script log lives. Saves a brand profile, creates the log and seeds the brain. Re-run it to update any part. |
+| `/take-one:script` | Checks the idea against the script log, then writes it from the profile and the brain: three hook options, a two-column script (spoken words / visuals and on-screen text) with timings, camera notes, edit notes, caption and CTA. Checks the script, saves it locally and to Notion or Google Docs, logs it, and learns from your feedback. Also does ideas, weekly batches, series episodes, comment replies, rewrites and status updates. |
+| `/take-one:brain` | Learns how you actually talk: from your past scripts and captions, transcripts of videos you filmed, what you change before filming, your feedback, and what performs. Reviews what it has learned and forgets on request. |
 
 You don't have to call the skills by name. "Set up my video scripts", "write a reel about our first $1k month" or "give me 10 video ideas" all work.
 
@@ -69,7 +69,7 @@ Every script applies the Active rules and the measurements. Hard bans are enforc
 
 ## Where things are saved
 
-- Per brand, in `~/.short-form-scripts/brands/<brand>/` (set `SFS_HOME` to move it):
+- Per brand, in `~/.take-one/brands/<brand>/` (set `TAKE_ONE_HOME` to move it):
   - `profile.md`
   - `drafts/`
   - `log.csv`
@@ -93,8 +93,8 @@ shared/scripts/          check_script.py (length, hook, receipts, banned phrases
 ## Install
 
 ```bash
-claude plugin marketplace add /path/to/short-form-scripts
-claude plugin install short-form-scripts@short-form-scripts
+claude plugin marketplace add /path/to/take-one
+claude plugin install take-one@take-one
 ```
 
 Then start a new session and say "set up my video scripts".

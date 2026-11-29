@@ -2,7 +2,7 @@
 
 The profile says who the brand is. The playbook says what a good build-in-public video looks like. **The brain learns how this particular person actually talks and what works for them**, so scripts sound more like them over time instead of like a template.
 
-The brain lives on the user's machine, one per brand: `$SFS_HOME/brands/<slug>/brain/`. Nothing in it leaves the machine unless the user asks.
+The brain lives on the user's machine, one per brand: `$TAKE_ONE_HOME/brands/<slug>/brain/`. Nothing in it leaves the machine unless the user asks.
 
 ---
 

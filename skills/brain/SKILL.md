@@ -9,14 +9,14 @@ The brain makes scripts sound more like this person over time. It records eviden
 
 ## Where things live
 
-- Brain: `$SFS_HOME/brands/<slug>/brain/` (`SFS_HOME` defaults to `~/.short-form-scripts`): `signals.jsonl`, `samples/`, `stats.json`, `rules.md`, `voice.md`.
-- Script log: `$SFS_HOME/brands/<slug>/log.csv`.
+- Brain: `$TAKE_ONE_HOME/brands/<slug>/brain/` (`TAKE_ONE_HOME` defaults to `~/.take-one`): `signals.jsonl`, `samples/`, `stats.json`, `rules.md`, `voice.md`.
+- Script log: `$TAKE_ONE_HOME/brands/<slug>/log.csv`.
 - Scripts (paths relative to this skill's base directory): `../../shared/scripts/brain.py`, `../../shared/scripts/log.py`.
 
 Pick the brand as the script skill does (named, only one, or ask). If the brand has no `brain/` folder yet (profiles made before the brain existed), run `brain.py init` first.
 
 ```bash
-H="${SFS_HOME:-$HOME/.short-form-scripts}"; B="$H/brands/<slug>"
+H="${TAKE_ONE_HOME:-$HOME/.take-one}"; B="$H/brands/<slug>"
 python3 ../../shared/scripts/brain.py init "$B/brain"
 ```
 

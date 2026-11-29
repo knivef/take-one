@@ -9,12 +9,12 @@ You run a short interview and save what you learn. The `script` skill writes eve
 
 ## Where things live
 
-- `SFS_HOME` = `~/.short-form-scripts` (override with the `SFS_HOME` env var). Per brand, in `$SFS_HOME/brands/<slug>/`:
+- `TAKE_ONE_HOME` = `~/.take-one` (override with the `TAKE_ONE_HOME` env var). Per brand, in `$TAKE_ONE_HOME/brands/<slug>/`:
   - `profile.md`: the brand profile
   - `drafts/`: every script as Markdown
   - `log.csv`: the local mirror of the script log
   - `brain/`: what's been learned about the speaker's style
-- `$SFS_HOME/config.json`: `{"default_brand": "<slug>"}`.
+- `$TAKE_ONE_HOME/config.json`: `{"default_brand": "<slug>"}`.
 - Paths below are relative to this skill's base directory:
   - Profile template: `../../shared/assets/profile-template.md`
   - Interview: `references/questions.md`
@@ -24,7 +24,7 @@ You run a short interview and save what you learn. The `script` skill writes eve
 ## Step 0: New brand or update?
 
 ```bash
-ls "${SFS_HOME:-$HOME/.short-form-scripts}/brands" 2>/dev/null; cat "${SFS_HOME:-$HOME/.short-form-scripts}/config.json" 2>/dev/null
+ls "${TAKE_ONE_HOME:-$HOME/.take-one}/brands" 2>/dev/null; cat "${TAKE_ONE_HOME:-$HOME/.take-one}/config.json" 2>/dev/null
 ```
 
 - **Update** ("update my proof points", "change my weights", "switch drafts to Notion", "move my log to Sheets"): read the existing profile, run only the rounds that cover what's changing, update the profile in place, bump `updated`, and show a short diff. If the log moves, create the new shared log, push every row from `log.csv` to it, and update `log_target`. Done.
@@ -45,7 +45,7 @@ Run rounds 1–6 in `references/questions.md`, in order. Rules:
 ## Step 2: Write the profile, the log and the brain
 
 ```bash
-H="${SFS_HOME:-$HOME/.short-form-scripts}"; B="$H/brands/<slug>"; mkdir -p "$B/drafts"
+H="${TAKE_ONE_HOME:-$HOME/.take-one}"; B="$H/brands/<slug>"; mkdir -p "$B/drafts"
 python3 ../../shared/scripts/log.py init "$B"
 python3 ../../shared/scripts/brain.py init "$B/brain"
 ```

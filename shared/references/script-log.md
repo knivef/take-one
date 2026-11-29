@@ -6,7 +6,7 @@ Every script the plugin writes gets one row in the brand's script log. Before wr
 
 | Copy | Where | Role |
 |---|---|---|
-| **Local mirror** | `$SFS_HOME/brands/<slug>/log.csv` | Always kept. The dedup check runs against this file (`log.py`), so it works offline and doesn't depend on a connector. |
+| **Local mirror** | `$TAKE_ONE_HOME/brands/<slug>/log.csv` | Always kept. The dedup check runs against this file (`log.py`), so it works offline and doesn't depend on a connector. |
 | **Shared log** | Notion database or Google Sheet, chosen at setup (`log_destination`, `log_target` in the profile) | What the user sees and edits: status, posted links, numbers. |
 
 **The shared log wins for the fields the user edits** (status, posted URL, views, likes, comments, notes). **The local mirror wins for everything the plugin writes** (id, hook, message, keywords, proof). Sync before every check, and push after every add or update.
