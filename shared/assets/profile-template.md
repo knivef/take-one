@@ -3,6 +3,7 @@ brand: <Brand name>
 slug: <brand-slug>
 speaker: <Name of the person on camera>
 platforms: <instagram, tiktok, youtube-shorts>
+style: <style id from styles/index.json, e.g. bip-founder>
 filming_styles: <desk, walk, voiceover, greenscreen, gag, documentary, reply, skit>
 max_length_seconds: <90>
 wpm: <220>

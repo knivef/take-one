@@ -71,9 +71,11 @@ Map styles to keys: desk, walk, voiceover, greenscreen, gag, documentary, reply,
 
 Then ask in one line: "What gear do you have? (phone only / tripod / mic / lights)".
 
-## Round 5: How close to the reference style (AskUserQuestion)
+## Round 5: Reference style and how closely to follow it (AskUserQuestion)
 
-First explain in two lines: the style comes from a creator study of 58 reels; the weights set how much of each part to borrow, from 3 (strong) to 0 (off); the creator's identity is never borrowed.
+**Which style.** Read `../../../styles/index.json`. If it lists one style, say which it is in one line and use it. If it lists several, call AskUserQuestion with one question, **"Which reference style should your scripts follow?"** (header `Style`), with one option per style (label = name, description = summary and best fit, the `default` one first and marked "(Recommended)" unless another fits the brand clearly better; at most 4 options, so if there are more, show the 4 that fit the brand best). Save the id as `style`.
+
+**How closely.** First explain in two lines: the style comes from a study of one creator's videos (see the style's `source`); the weights set how much of each part to borrow, from 3 (strong) to 0 (off); the creator's identity is never borrowed.
 
 Call AskUserQuestion with one question:
 

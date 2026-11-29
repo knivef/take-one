@@ -1,0 +1,16 @@
+{
+  "styles": [
+    {
+      "id": "bip-founder",
+      "name": "Build-in-public founder",
+      "summary": "Talking head with receipts: the claim in sentence one, personal numbers as proof, fast plain-spoken delivery, lo-fi phone production with word-by-word captions, and an audience-participation series as the growth engine.",
+      "source": "58 Instagram Reels by a build-in-public indie app founder",
+      "best_for": "Founders, indie hackers, freelancers and creators building something measurable in public",
+      "added": "2026-11-29",
+      "updated": "2026-11-29",
+      "playbook": "styles/bip-founder/playbook.md",
+      "banned": "styles/bip-founder/banned.txt",
+      "default": true
+    }
+  ]
+}

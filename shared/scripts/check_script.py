@@ -19,17 +19,19 @@ from pathlib import Path
 
 REQUIRED_SECTIONS = ["Hook options", "Script", "Camera notes", "Edit notes", "Post", "Open questions"]
 
-# The reference creator's identity: never reuse (see shared/references/style-playbook.md).
-REFERENCE_BANNED = [
-    r"posting every single day\W+see you guys tomorrow",
-    r"see you guys tomorrow",
-    r"\bmy boy\b",
-    r"today'?s victim",
-    r"roasting (my followers'?|your) apps",
-    r"hope that wasn'?t too brutal",
-    r"\bbrain ?rot\b app",
-    r"\b508 days\b",
-]
+# Every reference style's source-creator identity is banned in every script (styles/*/banned.txt).
+STYLES_DIR = Path(__file__).resolve().parent.parent.parent / "styles"
+
+
+def reference_banned():
+    pats = []
+    for f in sorted(STYLES_DIR.glob("*/banned.txt")):
+        for line in f.read_text().splitlines():
+            line = line.strip()
+            if line and not line.startswith("#"):
+                pats.append(line)
+    return pats
+
 
 TEASER_HOOKS = [
     r"wait (for it|till the end|until the end)",
@@ -188,7 +190,7 @@ def main():
         add("PASS", "receipts", f"{nums} numbers (no rule at this weight)")
 
     # 6. Banned phrases (whole document: spoken, captions, titles)
-    hits = [b for b in REFERENCE_BANNED if re.search(b, text, re.I)]
+    hits = [b for b in reference_banned() if re.search(b, text, re.I)]
     banned_terms = never_say(ptext) + brain_avoid(a.profile)
     hits += [n for n in dict.fromkeys(banned_terms) if re.search(r"\b" + re.escape(n) + r"\b", text, re.I)]
     add("FAIL" if hits else "PASS", "banned", f"found: {', '.join(hits)}" if hits else "none")

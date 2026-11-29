@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 · 2026-11-29
+- **Styles library:** reference styles now live in `styles/` (one folder per creator style, listed in `styles/index.json`). The first, `bip-founder`, is the former `shared/references/style-playbook.md`. A brand picks its style at setup (`style` in the profile); "change my style" switches it. Each style's source-creator identity sits in its own `banned.txt`, and the checker bans every style's list in every script.
+- **Weekly update check:** a SessionStart hook (`hooks/hooks.json` → `shared/scripts/check_updates.py --hook`) fetches the GitHub repo at most once every 7 days and, when there's a newer version or a new or updated style, asks Claude to tell the user and offer the update. It never installs by itself. Settings: `TAKE_ONE_UPDATE_CHECK=off`, `TAKE_ONE_UPDATE_DAYS`, `TAKE_ONE_REPO`.
+- New `update` skill: check on demand, show what's new, run the update with the user's OK, and suggest new styles that fit each brand.
+- `plugin.json` now has `repository` and `homepage`.
+
 ## 0.3.0 · 2026-11-29
 - Renamed the plugin from `short-form-scripts` to **Take One** (`take-one`). Skills are now `/take-one:setup`, `/take-one:script` and `/take-one:brain`.
 - The data folder moved from `~/.short-form-scripts` to `~/.take-one`, and the override env var from `SFS_HOME` to `TAKE_ONE_HOME`. Move any existing brand folders across.

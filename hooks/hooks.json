@@ -1,0 +1,17 @@
+{
+  "description": "Take One: weekly check of the GitHub repo for a new plugin version or new creator styles. Quiet unless there's news; never installs by itself.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/shared/scripts/check_updates.py\" --hook",
+            "timeout": 45
+          }
+        ]
+      }
+    ]
+  }
+}

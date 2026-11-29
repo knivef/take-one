@@ -16,7 +16,7 @@ You write scripts that a person can film today: what they say, what's on screen,
   - `log.csv` (local mirror of the script log)
   - `brain/`: `rules.md`, `voice.md`, `stats.json`, `signals.jsonl`, `samples/`
 - Paths below are relative to this skill's base directory:
-  - Style playbook: `../../shared/references/style-playbook.md`
+  - Style playbook: `../../styles/<style>/playbook.md`, where `<style>` is the profile's `style` (default: the entry marked `default` in `../../styles/index.json`)
   - Filming styles and camera-note defaults: `../../shared/references/filming-styles.md`
   - Formats and beat templates: `references/formats.md`
   - Output layout: `references/output-template.md`
@@ -36,12 +36,12 @@ H="${TAKE_ONE_HOME:-$HOME/.take-one}"; ls "$H/brands" 2>/dev/null; cat "$H/confi
 
 ## Step 1: Load the brand, the brain and the log
 
-If the brand has no `brain/` or `log.csv` yet (a profile made before they existed), create them first: `log.py init "$B"` and `brain.py init "$B/brain"`.
+If the brand has no `brain/` or `log.csv` yet (a profile made before they existed), create them first: `log.py init "$B"` and `brain.py init "$B/brain"`. If the profile has no `style`, or its style is no longer in `../../styles/index.json`, use the default style and mention it once.
 
 Read, in this order:
 1. `profile.md`: everything, especially the weights, wpm, max length, filming styles, proof bank, never-say list, series, CTA and sign-off.
 2. **The brain:** `brain/rules.md` (Active rules only; Candidates are not applied), `brain/voice.md`, and the `aggregate` block of `brain/stats.json`. Section 5 of `brain-logic.md` sets the precedence: this request > Active avoid rules and never-say > other Active rules > measurements > quirks > profile weights > playbook.
-3. `../../shared/references/style-playbook.md` and `../../shared/references/script-log.md` (once per session).
+3. The brand's style playbook (`../../styles/<style>/playbook.md`) and `../../shared/references/script-log.md` (once per session).
 4. `references/formats.md` and `references/output-template.md`.
 5. The camera-note defaults in `../../shared/references/filming-styles.md` for the styles this script uses.
 6. **Sync the log:** if `log_destination` isn't `local`, pull the shared log (Notion database or Google Sheet at `log_target`) and merge it into the mirror (`log.py merge "$B" <rows.json>`). Push any rows marked `unsynced`. Then `log.py list "$B" --last 10` to see what's recent.
@@ -97,7 +97,7 @@ Follow `references/output-template.md` exactly. The rules that matter most:
 **Spoken words.**
 - Size to the target: words = seconds × wpm ÷ 60. Fill the time with substance, not filler.
 - Apply each weight at its level, as defined in the playbook: structure (beats), pacing (density), receipts (number rules), register (slang and hedges), humor (self-deprecation and deadpan).
-- Use the speaker's own phrases and sign-off from the profile. Nothing from their never-say list. Nothing from the playbook's "Never reuse" list.
+- Use the speaker's own phrases and sign-off from the profile. Nothing from their never-say list. Nothing from any style's "Never reuse" list (the checker bans every `../../styles/*/banned.txt`).
 - **Apply the brain:** every Active rule; `[use]` phrases at most once each, where they fit naturally; sentence length within about 20% of their measured median (`stats.json`), with their contraction and filler levels; one or two quirks at most. With fewer than 3 samples, apply the measurements loosely. The brain shapes voice, never facts.
 - **Only numbers from the proof bank or the user.** Respect the "OK to say on camera" column (round "ballpark only" figures, leave out "no" figures). Anything missing becomes `[NUMBER: what's needed]`.
 - Write for the ear: short sentences, contractions, signposts said out loud ("First of all... Also...").

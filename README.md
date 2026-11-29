@@ -8,6 +8,7 @@ The style comes from a study of 58 reels by a build-in-public indie founder: eve
 |---|---|
 | `/take-one:setup` | One-time interview per brand: brand, speaker, proof points and story, filming styles, how closely to follow the reference style (six weights), where drafts go and where the script log lives. Saves a brand profile, creates the log and seeds the brain. Re-run it to update any part. |
 | `/take-one:script` | Checks the idea against the script log, then writes it from the profile and the brain: three hook options, a two-column script (spoken words / visuals and on-screen text) with timings, camera notes, edit notes, caption and CTA. Checks the script, saves it locally and to Notion or Google Docs, logs it, and learns from your feedback. Also does ideas, weekly batches, series episodes, comment replies, rewrites and status updates. |
+| `/take-one:update` | Checks GitHub for a newer version or new creator styles, shows what's new, and updates with your OK. Runs by itself once a week. |
 | `/take-one:brain` | Learns how you actually talk: from your past scripts and captions, transcripts of videos you filmed, what you change before filming, your feedback, and what performs. Reviews what it has learned and forgets on request. |
 
 You don't have to call the skills by name. "Set up my video scripts", "write a reel about our first $1k month" or "give me 10 video ideas" all work.
@@ -67,6 +68,14 @@ A per-brand folder on your machine that learns your style. It runs in three stag
 
 Every script applies the Active rules and the measurements. Hard bans are enforced by the checker. Ask "what have you learned about me?" for a review. Details: `shared/references/brain-logic.md`.
 
+## Styles
+
+Each reference style is distilled from a study of one creator's videos and lives in `styles/<id>/` (playbook plus banned phrases), listed in `styles/index.json`. A brand picks one at setup; say "change my style" to switch. Today there's one style, `bip-founder` (build-in-public founder); more arrive through updates. How to add one: `styles/README.md`.
+
+## Updates
+
+Once a week, at the start of a Claude Code session, Take One fetches this repo and compares it with your installed copy. If there's a newer version or a new or updated style, Claude tells you once and offers to update; nothing installs without your OK. Ask "check for Take One updates" any time. Turn it off with `TAKE_ONE_UPDATE_CHECK=off`, or change the interval with `TAKE_ONE_UPDATE_DAYS`.
+
 ## Where things are saved
 
 - Per brand, in `~/.take-one/brands/<brand>/` (set `TAKE_ONE_HOME` to move it):
@@ -83,14 +92,27 @@ Every script applies the Active rules and the measurements. Hard bans are enforc
 skills/setup/            SKILL.md, references/questions.md
 skills/script/           SKILL.md, references/formats.md, references/output-template.md
 skills/brain/            SKILL.md
-shared/references/       style-playbook.md, filming-styles.md, script-log.md, brain-logic.md
+skills/update/           SKILL.md
+hooks/                   hooks.json (weekly update check at session start)
+styles/                  index.json, README.md, <style>/playbook.md + banned.txt (one folder per reference style)
+shared/references/       filming-styles.md, script-log.md, brain-logic.md
 shared/assets/           profile-template.md, brain/rules.md, brain/voice.md
 shared/scripts/          check_script.py (length, hook, receipts, banned phrases, placeholders, style, caption)
                          log.py (script log: dedup check, add, update, merge, export, stats)
                          brain.py (signals, ingest samples and edits, measurements, performance, summary)
+                         check_updates.py (weekly GitHub check for new versions and styles)
 ```
 
 ## Install
+
+From GitHub (the repo is private, so you need access and working git credentials):
+
+```bash
+claude plugin marketplace add knivef/take-one
+claude plugin install take-one@take-one
+```
+
+From a local clone (for development):
 
 ```bash
 claude plugin marketplace add /path/to/take-one

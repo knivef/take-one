@@ -1,6 +1,6 @@
 # Formats
 
-Nine formats, ranked by how they performed in the source study (see `../../../shared/references/style-playbook.md`, "What performs"). Each has a length, a cut rhythm, the filming styles it suits, and a beat template. Beat names here become the rows of the script table.
+Nine formats, ranked by how they performed in the source study (see the brand's style playbook in `../../../styles/<style>/playbook.md`, "What performs"). Each has a length, a cut rhythm, the filming styles it suits, and a beat template. Beat names here become the rows of the script table.
 
 At `structure` weight 3, follow the beats in order. At 2, keep the order and merge or skip beats. At 1, keep only the hook and the ending.
 

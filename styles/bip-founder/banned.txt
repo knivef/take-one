@@ -1,0 +1,10 @@
+# The source creator's identity: never reuse in any script, whatever style the brand uses.
+# One case-insensitive regular expression per line. Lines starting with # are comments.
+posting every single day\W+see you guys tomorrow
+see you guys tomorrow
+\bmy boy\b
+today'?s victim
+roasting (my followers'?|your) apps
+hope that wasn'?t too brutal
+\bbrain ?rot\b app
+\b508 days\b

@@ -1,6 +1,6 @@
 ---
 name: setup
-description: One-time setup of a brand for build-in-public short-form video scripts (Reels, TikTok, Shorts). Interviews the user about the brand, the person on camera, their proof points and story, which filming styles they can do, how closely to follow the reference style (six voice weights), where drafts go (Notion, Google Docs or local) and where the script log lives (Notion, Google Sheets or local), then saves a brand profile, creates the script log, and seeds the brand's brain with the user's past writing. Use this whenever the user wants to set up, onboard, add or switch a brand for video scripts, says "set up my video scripts", "new brand", "add a brand", "update my proof points", "change my voice weights", "change where drafts go", "move my script log", or asks for a script when no brand profile exists yet.
+description: One-time setup of a brand for build-in-public short-form video scripts (Reels, TikTok, Shorts). Interviews the user about the brand, the person on camera, their proof points and story, which filming styles they can do, how closely to follow the reference style (six voice weights), where drafts go (Notion, Google Docs or local) and where the script log lives (Notion, Google Sheets or local), then saves a brand profile, creates the script log, and seeds the brand's brain with the user's past writing. Use this whenever the user wants to set up, onboard, add or switch a brand for video scripts, says "set up my video scripts", "new brand", "add a brand", "update my proof points", "change my voice weights", "change my style", "switch to the new style", "change where drafts go", "move my script log", or asks for a script when no brand profile exists yet.
 ---
 
 # Setup: a brand profile for video scripts
@@ -18,7 +18,7 @@ You run a short interview and save what you learn. The `script` skill writes eve
 - Paths below are relative to this skill's base directory:
   - Profile template: `../../shared/assets/profile-template.md`
   - Interview: `references/questions.md`
-  - Background: `../../shared/references/style-playbook.md` (explaining the weights), `../../shared/references/filming-styles.md`, `../../shared/references/script-log.md` (log columns and sync), `../../shared/references/brain-logic.md`
+  - Background: `../../styles/index.json` and the chosen style's `../../styles/<style>/playbook.md` (explaining the weights), `../../shared/references/filming-styles.md`, `../../shared/references/script-log.md` (log columns and sync), `../../shared/references/brain-logic.md`
   - Scripts: `../../shared/scripts/log.py`, `../../shared/scripts/brain.py`
 
 ## Step 0: New brand or update?
@@ -27,7 +27,7 @@ You run a short interview and save what you learn. The `script` skill writes eve
 ls "${TAKE_ONE_HOME:-$HOME/.take-one}/brands" 2>/dev/null; cat "${TAKE_ONE_HOME:-$HOME/.take-one}/config.json" 2>/dev/null
 ```
 
-- **Update** ("update my proof points", "change my weights", "switch drafts to Notion", "move my log to Sheets"): read the existing profile, run only the rounds that cover what's changing, update the profile in place, bump `updated`, and show a short diff. If the log moves, create the new shared log, push every row from `log.csv` to it, and update `log_target`. Done.
+- **Update** ("update my proof points", "change my weights", "change my style" (Round 5's style question, using the styles in `../../styles/index.json`), "switch drafts to Notion", "move my log to Sheets"): read the existing profile, run only the rounds that cover what's changing, update the profile in place, bump `updated`, and show a short diff. If the log moves, create the new shared log, push every row from `log.csv` to it, and update `log_target`. Done.
 - **Older profile without `brain/` or `log.csv`:** create them (Step 2) without re-running the interview.
 - **New brand**: ask for the brand name if you don't have it, make a slug (lowercase, hyphens), check it isn't taken, then run the full interview.
 
@@ -51,7 +51,7 @@ python3 ../../shared/scripts/brain.py init "$B/brain"
 ```
 
 1. **Profile:** copy `../../shared/assets/profile-template.md` to `$B/profile.md` and fill it in.
-   - Frontmatter values exactly as the scripts expect: `filming_styles` as comma-separated keys; weights as integers 0–3; `wpm` and `max_length_seconds` as integers; `destination` as `notion`, `google-docs` or `local`; `log_destination` as `notion`, `google-sheets` or `local`; the targets as URLs or empty.
+   - Frontmatter values exactly as the scripts expect: `style` as a style id from `../../styles/index.json`; `filming_styles` as comma-separated keys; weights as integers 0–3; `wpm` and `max_length_seconds` as integers; `destination` as `notion`, `google-docs` or `local`; `log_destination` as `notion`, `google-sheets` or `local`; the targets as URLs or empty.
    - The proof bank as a table, one proof per row, with a date and whether it's OK to say on camera.
    - Anything skipped stays `<to fill>`.
 2. **Shared log:** if `log_destination` isn't `local`, create the Notion database or Google Sheet as Round 6 describes (if that wasn't done during the round) and save `log_target`.

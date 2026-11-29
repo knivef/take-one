@@ -1,7 +1,7 @@
 {
   "name": "take-one",
-  "version": "0.3.0",
-  "description": "Take One: write short-form video scripts (Reels, TikTok, Shorts) in a build-in-public, talking-head style for any brand: a one-time setup interview per brand, then scripts with hook options, a two-column script (spoken / visuals and on-screen text), camera notes, edit notes, caption and CTA, saved to Notion, Google Docs or local files. A script log in Notion or Google Sheets prevents repeat scripts, and a per-brand brain learns the speaker's own phrases, quirks, rhythm and what performs, and feeds it into every new script.",
+  "version": "0.4.0",
+  "description": "Take One: write short-form video scripts (Reels, TikTok, Shorts) in a build-in-public, talking-head style for any brand: a one-time setup interview per brand, then scripts with hook options, a two-column script (spoken / visuals and on-screen text), camera notes, edit notes, caption and CTA, saved to Notion, Google Docs or local files. A script log in Notion or Google Sheets prevents repeat scripts, and a per-brand brain learns the speaker's own phrases, quirks, rhythm and what performs, and feeds it into every new script. Ships multiple creator styles and checks GitHub weekly for new versions and new styles.",
   "author": {
     "name": "knivef"
   },
@@ -15,5 +15,7 @@
     "build-in-public",
     "content",
     "brand-voice"
-  ]
+  ],
+  "repository": "https://github.com/knivef/take-one",
+  "homepage": "https://github.com/knivef/take-one"
 }
