@@ -105,7 +105,7 @@ shared/scripts/          check_script.py (length, hook, receipts, banned phrases
 
 ## Install
 
-From GitHub (the repo is private, so you need access and working git credentials):
+From GitHub (public, no login needed):
 
 ```bash
 claude plugin marketplace add knivef/take-one

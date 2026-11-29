@@ -17,7 +17,7 @@ python3 ../../shared/scripts/check_updates.py --json
 
 - **Up to date:** say so in one line, with the installed version.
 - **News:** summarise in a few lines: the version jump, each new style with its one-line summary and who it's best for, and the 2–4 most useful changelog points. Then ask: "Want me to update now?"
-- **Couldn't reach GitHub:** give the reason. For a private repo, the user needs access to it and working git credentials (`git ls-remote <repo>` should succeed).
+- **Couldn't reach GitHub:** give the reason (usually no internet, or git not installed). The repo is public, so no login is needed; `git ls-remote <repo>` should succeed. If `TAKE_ONE_REPO` points at a private fork, the user needs access and working git credentials.
 
 ## Update (only with the user's OK)
 
